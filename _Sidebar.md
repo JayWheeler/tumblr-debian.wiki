@@ -4,4 +4,3 @@ ____
 - [Version Tags](https://github.com/JayWheeler/tumblr-debian/wiki/VersionTags)  
 - [Docker Image](https://hub.docker.com/r/jaywheeler/tumblr/)  
 - [GitHub](https://github.com/JayWheeler/tumblr-debian)  
-____  
