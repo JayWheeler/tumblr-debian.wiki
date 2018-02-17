@@ -106,10 +106,14 @@ Maps the _internal_ **/tumblr_target** path to the _external_ (docker host) fold
 ---------------------
 ### Environment
  #### TUMBLR_CAT  (optional)
-The name of the tumblr blog or catalog download.  This setting will be ignored if a blog name or catalog is provided on the command line.
+Set to the name of the **tumblr** blog or catalog to download.  **NOTE:** This setting will be ignored if a blog name or catalog is provided on the command line.  
+
+    -e TUMBLR_CAT=wallpaperblog  
 
  #### LMSOPT_QUIET  
-     The user name to ADD to the auth-file (REQUIRES SVN_PASS)
+Normally set to **0**. Set this variable to **non-zero** to disable all **tumblr** console output (except for un-recoverable errors).  
+
+    -e LMSOPT_QUIET=1  
 
 ---------------------
 
