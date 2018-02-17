@@ -87,13 +87,17 @@ There are 3 types of command-line options:
 ### Volume (Mount-Point) Options
 
   #### /tumblr-lists  (required)  
-The path to the external (docker host) folder containing catalogs.  
+Maps the _internal_ **/tumblr-lists** path name to the _external_ (docker host) folder to store the downloaded files.  For example,  
+
+    -v ${home}/tumblr/lists:/tumblr-lists  
    
-**Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted!
+**Note** - if the **/tumblr-lists** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-lists** will **NOT BE SAVED** if the container is deleted!
 ____  
   #### /tumblr-target  (optional)  
-The path to the external (docker host) folder store the downloaded images.  
-  
+Maps the _internal_ **/tumblr_target** path to the _external_ (docker host) folder to store the downloaded images.  For example,  
+
+    -v ${home}/tumblr/new:/tumblr-target  
+   
 ***Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted!
 
 ---------------------
