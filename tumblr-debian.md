@@ -9,12 +9,12 @@ The current version of **tumblr** will only download image files (_gif_, _jpeg_,
 ____  
 ## Quick Start  
 In the following set of instructions, the following are assumed:
-  - <user-name> is the name of the docker container user (the person who started the container);
+  - _user-name_ is the name of the docker container user (the person who started the container);
   - the **tumblr** folder is located in the user's home directory (${HOME});
   - the **tumblr** folder contains 2 sub-folders _new_ and _lists_;
   - in step 2 (below), the contents can be any **tumblr** blog name(s);  the names shown were chosen at random.
 
- #### 1. Make a sub-directory in your home directory (/home/<user-name>): ####  
+ #### 1. Make a sub-directory in your home directory (_/home/user-name_): ####  
 
     mkdir -p ${HOME}/tumblr/{new,lists}  
   
@@ -77,17 +77,17 @@ There are 3 types of command-line options:
  #### -e Set Environment Variable
 Sets the value of a (container) environment variable.  For example,
 
-    -e SVN_USER=jay  
+    -e LMSOPT_QUIET=1  
   
  #### -v Volume mount-point
  Mounts an external (docker host) directory to an internal (container) directory.  Any changes to the internal directory are recorded in the external directory.  For example,  
 
-    -v /home/my/svn:/svn
+    -v ${HOME}/tumblr/target:/tumblr-target
 
  #### --name Set container run-time name  
  Creates a name to reference the container by.  For example,  
 
-    --name=apache-svn  
+    --name=tumblr  
 
 ---------------------
 ### Volume (Mount-Point) Options
