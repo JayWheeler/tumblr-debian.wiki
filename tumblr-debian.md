@@ -97,19 +97,14 @@ The path to the external (docker host) folder store the downloaded images.
 ***Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted!
 
 ---------------------
-### Environment Options
- #### SVN_REPO  
-     The name of the repository to create, if it does not exist.
- #### SVN_USER  
+### Environment
+ #### TUMBLR_CAT  (optional)
+The name of the tumblr blog or catalog download.  This setting will be ignored if a blog name or catalog is provided on the command line.
+
+ #### LMSOPT_QUIET  
      The user name to ADD to the auth-file (REQUIRES SVN_PASS)
- #### SVN_PASS  
-     The user password to ADD to the auth-file (REQUIRES SVN_USER)
- #### SVN_HTML  
-     The path to the folder containing an index.html 
-      file to display if the server is accessed directly
-      (http://localhost).
 
+---------------------
 
-  
   
   
