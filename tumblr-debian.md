@@ -60,7 +60,7 @@ ____
     exit  
 ____  
 ## Options
- All options are CASE sensitive, and, of course, OPTIONAL
+ All options are _CASE_ sensitive, and, of course, _OPTIONAL_ (unless otherwise indicated).
 
 There are 3 types of command-line options:
   - Docker run-time options (or flags)
@@ -74,10 +74,6 @@ There are 3 types of command-line options:
   sets a (container) environment value.
     For example,  -e SVN_USER=jay
 
- #### -p Port map
-  maps an external (docker host) port to an internal (container) port.
-    For example,  -p 90:80
-
  #### -v Volume mount-point
   mounts an external (docker host) directory to an internal (container) directory.  Any
   changes to the internal directory are recorded in the external directory.
@@ -90,22 +86,15 @@ There are 3 types of command-line options:
 ---------------------
 ### Volume (Mount-Point) Options
 
-  #### /svn  
-
-      The path to the external (docker host) folder 
-      containing repositories.  
-
-       The folder should contain a template folder; 
-       a default file will be created if one is not 
-       present (3 folders: trunk, tags, branches)
-
-  #### Note
-
-          if the /svn mountpoint is not provided, repositories 
-          will be stored in the internal folder /svn INSIDE 
-          the container (50 GB max.).
-
-          It will NOT BE SAVED if the container is deleted!
+  #### /tumblr-lists  (required)  
+The path to the external (docker host) folder containing catalogs.  
+   
+**Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted!
+____  
+  #### /tumblr-target  (optional)  
+The path to the external (docker host) folder store the downloaded images.  
+  
+***Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted!
 
 ---------------------
 ### Environment Options
