@@ -28,6 +28,7 @@ Add the following lines to a file named _${HOME}/tumblr/lists/sample_ :
 
     docker run --rm \
                -it \
+               -v /etc/localtime:/etc/localtime:ro \
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                --name=tumblr \
@@ -40,6 +41,7 @@ The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breat
 
     docker run --rm \
                -it \
+               -v /etc/localtime:/etc/localtime:ro \
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                -e TUMBLR_CAT=sample \
@@ -50,6 +52,7 @@ The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breat
 
     docker run --rm \
                -it \
+               -v /etc/localtime:/etc/localtime:ro \
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                --name=tumblr \
@@ -106,6 +109,12 @@ Maps the _internal_ **/tumblr_target** path to the _external_ (docker host) fold
    
 ***Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted (so don't use the --rm option)!
 
+____  
+ #### Timezone
+Using the same timezone setting as the _docker host_ keeps the creation time for files created by **tumblr** and accessed under the _docker host_ sane.  The easiest way to synchronize the container's time to the docker host's time is to pass the host's _localtime_ settings to the container as a mounted volume:
+
+    -v /etc/localhost:/etc/localhost:ro
+
 ---------------------
 ### Environment
  #### TUMBLR_CAT  (optional)
@@ -145,7 +154,7 @@ The scripts referred to in the **Quick Start** section are available in the /usr
 
     docker run --rm \
                -it \
-               -e /etc/localtime:/etc/localtime:ro \
+               -v /etc/localtime:/etc/localtime:ro \
                -v ${HOME}/bin:/tumblr-bin \
                --name=tumblrbin \
            jaywheeler/tumblr:debian-latest /bin/bash  
@@ -158,7 +167,11 @@ The scripts referred to in the **Quick Start** section are available in the /usr
 
     exit
 
- #### 4. Edit the containers to your liking.
+ #### 4. The copied files should be available in the user's bin directory:
+
+    ls -la ~/bin
+
+ #### 5. Configure the containers as needed.
 
 ____
   
