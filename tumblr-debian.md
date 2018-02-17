@@ -139,7 +139,7 @@ The following messages will be output:
 
 ____  
 #### Extras
-The scripts referred to in the **Quick Start** section are available in the /usr/local/bin directory _inside_ the **tumblr** container.  Follow these steps to make them available as templates to be configured and used to start the **tumblr** container.
+The scripts referred to in the **Quick Start** section are available in the /usr/local/bin directory _inside_ the **tumblr** container.  Follow these steps to make them available as templates to be configured and used to start the **tumblr** container.  **Note:**  in these steps, the files will be copied to the user's bin directory (**${HOME}/bin**).
 
  #### 1. Start the tumblr container in shell mode: ####  
 
@@ -150,7 +150,16 @@ The scripts referred to in the **Quick Start** section are available in the /usr
                --name=tumblrbin \
            jaywheeler/tumblr:debian-latest /bin/bash  
 
+ #### 2. Copy the files:  
 
+    cp /usr/local/bin/tumblr-run* /tumblr-bin
 
+ #### 3. Exit the container:
+
+    exit
+
+ #### 4. Edit the containers to your liking.
+
+____
   
   
