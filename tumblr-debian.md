@@ -10,30 +10,29 @@ ____
 ## Quick Start  
 
  #### 1. Make a sub-directory in your home directory (/home/<user-name>): ####  
-____  
+
     mkdir -p ${HOME}/tumblr/{new,lists}  
-____  
+  
  #### 2. Create a sample catalog file. #### 
 Add the following lines to a file named _${HOME}/tumblr/lists/sample_ :  
 
     breathtakinglandscapes
-    wallpaperblog
-  
-____  
+    wallpaperblog  
+
  #### 3. Run the following to test command-line input (cli) mode: ####  
-____  
+
     docker run --rm \
                -it \
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                --name=tumblr \
            tumblr:debian-latest tumblr sample  
-____  
+
  #### 4. Check operation: ####
 The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breathtakinglandscapes_ and _wallpaperblog_, each containing the image contents of the respective tumblr blogs.  
-____  
+
  #### 5. Run the following to test environment-variable (env) mode: ####  
-____  
+
     docker run --rm \
                -it \
                -v ${HOME}/tumblr/lists:/tumblr-lists \
@@ -41,24 +40,24 @@ ____
                -e TUMBLR_CAT=sample \
                --name=tumblr \
            tumblr:debian-latest  
-____  
+
  #### 6. Run the following to test script mode: ####  
-____  
+
     docker run --rm \
                -it \
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                --name=tumblr \
            tumblr:debian-latest /bin/bash  
-____  
+
 When the **#** prompt appears, enter the following command  
-____  
+
     tumblr sample  
-____  
+
 After the program exits, exit the container by entering the following:  
-____  
+
     exit  
-____  
+____
 ## Options
  All options are _CASE_ sensitive, and, of course, _OPTIONAL_ (unless otherwise indicated).
 
@@ -71,17 +70,21 @@ There are 3 types of command-line options:
 ### Docker Options
 
  #### -e Set Environment Variable
-  sets a (container) environment value.
-    For example,  -e SVN_USER=jay
+Sets the value of a (container) environment variable.
+    For example,
 
+    -e SVN_USER=jay  
+  
  #### -v Volume mount-point
-  mounts an external (docker host) directory to an internal (container) directory.  Any
-  changes to the internal directory are recorded in the external directory.
-    For example,  -v /home/my/svn:/svn
+ Mounts an external (docker host) directory to an internal (container) directory.  Any
+  changes to the internal directory are recorded in the external directory.  For example,  
 
- #### --name Set container run-time name
-  Creates a name to reference the container by.
-    For example,  --name=apache-svn
+    -v /home/my/svn:/svn
+
+ #### --name Set container run-time name  
+ Creates a name to reference the container by.  For example,  
+
+    --name=apache-svn  
 
 ---------------------
 ### Volume (Mount-Point) Options
