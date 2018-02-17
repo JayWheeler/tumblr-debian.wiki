@@ -31,7 +31,7 @@ Add the following lines to a file named _${HOME}/tumblr/lists/sample_ :
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                --name=tumblr \
-           tumblr:debian-latest tumblr sample  
+           jaywheeler/tumblr:debian-latest tumblr sample  
 
  #### 4. Check operation: ####
 The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breathtakinglandscapes_ and _wallpaperblog_, each containing the image contents of the respective tumblr blogs.  
@@ -44,7 +44,7 @@ The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breat
                -v ${HOME}/tumblr/new:/tumblr-target \
                -e TUMBLR_CAT=sample \
                --name=tumblr \
-           tumblr:debian-latest  
+           jaywheeler/tumblr:debian-latest  
 
  #### 6. Run the following to test _script_ mode: ####  
 
@@ -53,7 +53,7 @@ The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breat
                -v ${HOME}/tumblr/lists:/tumblr-lists \
                -v ${HOME}/tumblr/new:/tumblr-target \
                --name=tumblr \
-           tumblr:debian-latest /bin/bash  
+           jaywheeler/tumblr:debian-latest /bin/bash  
 
 When the **#** prompt appears, enter the following command  
 
@@ -138,6 +138,19 @@ The following messages will be output:
     Shut down
 
 ____  
+#### Extras
+The scripts referred to in the **Quick Start** section are available in the /usr/local/bin directory _inside_ the **tumblr** container.  Follow these steps to make them available as templates to be configured and used to start the **tumblr** container.
+
+ #### 1. Start the tumblr container in shell mode: ####  
+
+    docker run --rm \
+               -it \
+               -e /etc/localtime:/etc/localtime:ro \
+               -v ${HOME}/bin:/tumblr-bin \
+               --name=tumblrbin \
+           jaywheeler/tumblr:debian-latest /bin/bash  
+
+
 
   
   
