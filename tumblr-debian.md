@@ -121,7 +121,7 @@ Normally set to **0**. Set this variable to **non-zero** to disable all **tumblr
 ---------------------
 ### Aborting a Download
 
-Pressing a CTRL-C during a download will generate the following output  
+Pressing a **CTRL-C** during a download will generate the following output  
 
     *** Init system aborted.  
 
