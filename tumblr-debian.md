@@ -93,18 +93,18 @@ Sets the value of a (container) environment variable.  For example,
 ### Volume (Mount-Point) Options
 
   #### /tumblr-lists  (required)  
-Maps the _internal_ **/tumblr-lists** path name to the _external_ (docker host) folder to store the downloaded files.  For example,  
+Maps the _internal_ **/tumblr-lists** path name to the _external_ (docker host) folder where catalog files, such as **sample** in the examples above, are located.  For example,  
 
     -v ${home}/tumblr/lists:/tumblr-lists  
    
-**Note** - if the **/tumblr-lists** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-lists** will **NOT BE SAVED** if the container is deleted!
+**Note** - if the **/tumblr-lists** mountpoint is not provided, only single-file downloads will be allowed, unless the catalog file(s) are deposited in the container's **/tumbler-lists** folder using the **shell** mode of **tumblr**.  However, files in **/tumblr-lists** will **NOT BE SAVED** if the container is deleted (so don't use the --rm option)!
 ____  
   #### /tumblr-target  (optional)  
 Maps the _internal_ **/tumblr_target** path to the _external_ (docker host) folder to store the downloaded images.  For example,  
 
     -v ${home}/tumblr/new:/tumblr-target  
    
-***Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted!
+***Note** - if the **/tumblr-target** mountpoint is not provided, downloaded images will be stored in the _internal directory_ with the same name.  In this event, files in **/tumblr-target** will **NOT BE SAVED** if the container is deleted (so don't use the --rm option)!
 
 ---------------------
 ### Environment
