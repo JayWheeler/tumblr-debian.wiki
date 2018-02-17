@@ -64,7 +64,7 @@ After the program exits, exit the container by entering the following:
     exit  
 ____
 ## Options
- All options are _CASE_ sensitive, and, of course, _OPTIONAL_ (unless otherwise indicated).
+ All options are _CASE_ sensitive and, of course, _OPTIONAL_, unless otherwise indicated.
 
 There are 3 types of command-line options:
   - Docker run-time options (or flags)
