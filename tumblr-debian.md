@@ -8,6 +8,11 @@ The current version of **tumblr** will only download image files (_gif_, _jpeg_,
   
 ____  
 ## Quick Start  
+In the following set of instructions, the following are assumed:
+  - <user-name> is the name of the docker container user (the person who started the container);
+  - the **tumblr** folder is located in the user's home directory (${HOME});
+  - the **tumblr** folder contains 2 sub-folders _new_ and _lists_;
+  - in step 2 (below), the contents can be any **tumblr** blog name(s);  the names shown were chosen at random.
 
  #### 1. Make a sub-directory in your home directory (/home/<user-name>): ####  
 
@@ -19,7 +24,7 @@ Add the following lines to a file named _${HOME}/tumblr/lists/sample_ :
     breathtakinglandscapes
     wallpaperblog  
 
- #### 3. Run the following to test command-line input (cli) mode: ####  
+ #### 3. Run the following to test _command-line input_ (cli) mode: ####  
 
     docker run --rm \
                -it \
@@ -31,7 +36,7 @@ Add the following lines to a file named _${HOME}/tumblr/lists/sample_ :
  #### 4. Check operation: ####
 The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breathtakinglandscapes_ and _wallpaperblog_, each containing the image contents of the respective tumblr blogs.  
 
- #### 5. Run the following to test environment-variable (env) mode: ####  
+ #### 5. Run the following to test _environment-variable_ (env) mode: ####  
 
     docker run --rm \
                -it \
@@ -41,7 +46,7 @@ The contents of _${HOME}/tumblr/new_ will contain 2 sub-directories named _breat
                --name=tumblr \
            tumblr:debian-latest  
 
- #### 6. Run the following to test script mode: ####  
+ #### 6. Run the following to test _script_ mode: ####  
 
     docker run --rm \
                -it \
@@ -70,14 +75,12 @@ There are 3 types of command-line options:
 ### Docker Options
 
  #### -e Set Environment Variable
-Sets the value of a (container) environment variable.
-    For example,
+Sets the value of a (container) environment variable.  For example,
 
     -e SVN_USER=jay  
   
  #### -v Volume mount-point
- Mounts an external (docker host) directory to an internal (container) directory.  Any
-  changes to the internal directory are recorded in the external directory.  For example,  
+ Mounts an external (docker host) directory to an internal (container) directory.  Any changes to the internal directory are recorded in the external directory.  For example,  
 
     -v /home/my/svn:/svn
 
