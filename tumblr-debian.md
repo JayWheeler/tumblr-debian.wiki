@@ -59,8 +59,68 @@ After the program exits, exit the container by entering the following:
 ____  
     exit  
 ____  
+## Options
+ All options are CASE sensitive, and, of course, OPTIONAL
 
-xxx
+There are 3 types of command-line options:
+  - Docker run-time options (or flags)
+  - Mount-point (or Volume) Options
+  - Environment Options
+
+---------------------
+### Docker Options
+
+ #### -e Set Environment Variable
+  sets a (container) environment value.
+    For example,  -e SVN_USER=jay
+
+ #### -p Port map
+  maps an external (docker host) port to an internal (container) port.
+    For example,  -p 90:80
+
+ #### -v Volume mount-point
+  mounts an external (docker host) directory to an internal (container) directory.  Any
+  changes to the internal directory are recorded in the external directory.
+    For example,  -v /home/my/svn:/svn
+
+ #### --name Set container run-time name
+  Creates a name to reference the container by.
+    For example,  --name=apache-svn
+
+---------------------
+### Volume (Mount-Point) Options
+
+  #### /svn  
+
+      The path to the external (docker host) folder 
+      containing repositories.  
+
+       The folder should contain a template folder; 
+       a default file will be created if one is not 
+       present (3 folders: trunk, tags, branches)
+
+  #### Note
+
+          if the /svn mountpoint is not provided, repositories 
+          will be stored in the internal folder /svn INSIDE 
+          the container (50 GB max.).
+
+          It will NOT BE SAVED if the container is deleted!
+
+---------------------
+### Environment Options
+ #### SVN_REPO  
+     The name of the repository to create, if it does not exist.
+ #### SVN_USER  
+     The user name to ADD to the auth-file (REQUIRES SVN_PASS)
+ #### SVN_PASS  
+     The user password to ADD to the auth-file (REQUIRES SVN_USER)
+ #### SVN_HTML  
+     The path to the folder containing an index.html 
+      file to display if the server is accessed directly
+      (http://localhost).
+
+
   
   
   
