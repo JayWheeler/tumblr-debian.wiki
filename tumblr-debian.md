@@ -119,6 +119,25 @@ Normally set to **0**. Set this variable to **non-zero** to disable all **tumblr
     -e LMSOPT_QUIET=1  
 
 ---------------------
+### Aborting a Download
+
+Pressing a CTRL-C during a download will generate the following output  
+
+    *** Init system aborted.  
+
+---------------------
+### Exiting the Interactive Shell
+
+The interactive shell may be exited by entering **exit** at the _bash_ prompt, or running the following command from the docker host running the container  
+
+    docker stop tumblr   
+
+The following messages will be output:  
+
+    exit
+    Shut down
+
+____  
 
   
   
