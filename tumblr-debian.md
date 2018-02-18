@@ -1,5 +1,9 @@
 ## tumblr-debian  
-  
+____  
+New Version: **0.3.0** (**latest**). _2018-02-17_.  
+Stable Version: **0.3.0**
+_____________________
+
 ### Overview  
 ____ 
 **tumblr** is a _bash_ script designed to download the complete **image** gallery attached to a single, or multiple, **tumblr** blog(s).  The script currently resides in a _Debian 9_ **Docker** image, but will be transported to _Alpine Linux 3.7_ when issues with **wget** on _Alpine Linux_ are resolved (or _wget_ gets replaced with something that is more robust), and I have the time to explore/implement it.  
