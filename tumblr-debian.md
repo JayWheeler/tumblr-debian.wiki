@@ -12,7 +12,7 @@ The current version of **tumblr** will only download image files (_gif_, _jpeg_,
   
 ____  
 ## Quick Start  
-In the following set of instructions, the following are assumed:
+Assumptions:
   - _user-name_ is the name of the docker container user (the person who started the container);
   - the **tumblr** folder is located in the user's home directory (${HOME});
   - the **tumblr** folder contains 2 sub-folders _new_ and _lists_;
