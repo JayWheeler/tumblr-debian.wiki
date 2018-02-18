@@ -15,7 +15,7 @@ ____
 Assumptions:
   - _user-name_ is the name of the docker container user (the person who started the container);
   - the **tumblr** folder is located in the user's home directory (${HOME});
-  - the **tumblr** folder contains 2 sub-folders _new_ and _lists_;
+  - the **tumblr** folder contains 2 sub-folders: _new_ and _lists_;
   - in step 2 (below), the contents can be any **tumblr** blog name(s);  the names shown were chosen at random.
 
  #### 1. Make a sub-directory in your home directory (_/home/user-name_): ####  
